@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
-MONGO_URI = os.getenv("MONGO_URI", "mongodb+srv://ganeshmekala608_db_user:Ganesh%40143@cluster0.vfipasx.mongodb.net/")
+MONGO_URI = os.getenv("MONGO_URI", "Your url...")
 
 # Connect to MongoDB Atlas
 client = MongoClient(MONGO_URI)
