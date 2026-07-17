@@ -111,7 +111,7 @@ pip install -r requirements.txt
 ### 5. Configure Environment Variables
 Create a `.env` file in the project root directory:
 ```env
-MONGO_URI=mongodb+srv://ganeshmekala608_db_user:Ganesh%40143@cluster0.vfipasx.mongodb.net/
+MONGO_URI=your url...
 ```
 
 ### 6. Run the Backend Server
