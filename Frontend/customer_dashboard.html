@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | Aetheria Estate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar glass">
+        <!-- Loaded dynamically by JS -->
+    </nav>
+
+    <div class="page-container">
+        <!-- Dashboard Header -->
+        <header class="glass" style="padding: 24px; margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div>
+                <h1 id="dashboard-welcome" style="font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg, #fff 50%, var(--text-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Welcome, Customer</h1>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 4px;">Monitor your favorites, visit bookings, and active inquiries.</p>
+            </div>
+            <div style="display: flex; gap: 12px;">
+                <a href="bookings.html" class="btn-primary" style="font-size: 0.9rem; padding: 10px 20px;">Book Another Visit</a>
+                <a href="inquiries.html" class="btn-secondary" style="font-size: 0.9rem; padding: 10px 20px;">Send Inquiry</a>
+            </div>
+        </header>
+
+        <!-- Dashboard Layout -->
+        <div class="dashboard-container">
+            <!-- Sidebar: Categories (Quick scrolling / tabs) -->
+            <aside class="glass dashboard-sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#wishlist-section" class="active">♥ Saved Properties</a></li>
+                    <li><a href="#bookings-section">📅 Visit Bookings</a></li>
+                    <li><a href="#inquiries-section">✉ Inquiry History</a></li>
+                    <li><a href="#purchased-section">🔑 Rented / Purchased</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Panel -->
+            <main class="dashboard-main">
+                <!-- Saved Properties -->
+                <section id="wishlist-section" class="glass" style="padding: 24px;">
+                    <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 20px;">Saved Properties</h2>
+                    <div class="properties-grid" id="wishlist-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </section>
+
+                <!-- Visit Bookings -->
+                <section id="bookings-section" class="glass" style="padding: 24px;">
+                    <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 20px;">Scheduled Property Visits</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Property</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookings-tbody">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Inquiry History -->
+                <section id="inquiries-section" class="glass" style="padding: 24px;">
+                    <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 20px;">Inquiry History</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Inquiry ID</th>
+                                    <th>Property Title</th>
+                                    <th>Message Query</th>
+                                    <th>Response Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inquiries-tbody">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Rented / Purchased Properties -->
+                <section id="purchased-section" class="glass" style="padding: 24px;">
+                    <h2 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 20px;">Leased / Purchased Properties</h2>
+                    <div class="properties-grid" id="purchased-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initCustomerDashboard();
+            
+            // Sidebar active link switching logic
+            const links = document.querySelectorAll('.sidebar-menu li a');
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    links.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

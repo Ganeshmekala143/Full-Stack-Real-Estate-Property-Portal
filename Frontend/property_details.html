@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details | Aetheria Estate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar glass">
+        <!-- Loaded dynamically by JS -->
+    </nav>
+
+    <div class="page-container">
+        <div class="details-grid">
+            <!-- Left Panel: Content -->
+            <main>
+                <!-- Carousel / Gallery (Bonus feature) -->
+                <div class="carousel-container">
+                    <img id="carousel-slide" src="" alt="Property View" class="carousel-slide">
+                    <button class="carousel-btn carousel-prev" onclick="changeSlide(-1)">❮</button>
+                    <button class="carousel-btn carousel-next" onclick="changeSlide(1)">❯</button>
+                </div>
+
+                <div class="details-content">
+                    <h1 id="property-title">Property Title</h1>
+                    <div id="property-location" style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 20px;">📍 Location</div>
+                    
+                    <div class="details-meta">
+                        <div class="details-badge" id="property-type-badge">Apartment</div>
+                        <div class="details-badge" id="property-status-badge">Available</div>
+                        <div class="details-badge" id="spec-beds">3 BHK</div>
+                        <div class="details-badge" id="spec-baths">2 Baths</div>
+                        <div class="details-badge" id="spec-area">1650 sqft</div>
+                    </div>
+
+                    <div class="details-description">
+                        <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; border-bottom: 1px solid var(--glass-border); padding-bottom: 8px;">About This Property</h2>
+                        <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                            This exquisite listing offers state-of-the-art architectures, curated interior options, and standard amenities that accommodate modern family sizes. Located in a safe and prosperous neighbourhood, it features convenient access to transport terminals, shopping malls, and reputable schools.
+                        </p>
+                        
+                        <h3 style="font-size: 1.2rem; font-weight: 600; margin-bottom: 12px;">Premium Features & Amenities</h3>
+                        <div class="details-features-grid">
+                            <div class="feature-item">
+                                <span>🔒</span>
+                                <h4 style="margin-top: 8px; font-size: 0.9rem;">24/7 Security</h4>
+                            </div>
+                            <div class="feature-item">
+                                <span>🅿</span>
+                                <h4 style="margin-top: 8px; font-size: 0.9rem;">Covered Parking</h4>
+                            </div>
+                            <div class="feature-item">
+                                <span>⚡</span>
+                                <h4 style="margin-top: 8px; font-size: 0.9rem;">Power Backup</h4>
+                            </div>
+                            <div class="feature-item">
+                                <span>🌳</span>
+                                <h4 style="margin-top: 8px; font-size: 0.9rem;">Private Garden</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Panel: Sticky Actions & Agent details -->
+            <aside>
+                <div class="glass" style="padding: 24px; position: sticky; top: 100px;">
+                    <div style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 4px;">Premium Offering</div>
+                    <div id="property-price" style="font-size: 2rem; font-weight: 800; color: var(--accent); margin-bottom: 24px;">₹0</div>
+
+                    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;">
+                        <button onclick="openBookingModal()" class="btn-primary" style="height: 48px;">Schedule Private Visit</button>
+                        <button onclick="openInquiryModal()" class="btn-secondary" style="height: 48px;">Send Inquiry</button>
+                    </div>
+
+                    <!-- Agent Card -->
+                    <div class="agent-card glass" style="background: rgba(255,255,255,0.01);">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop" onerror="this.src='https://placehold.co/150x150?text=Agent'" alt="Agent" class="agent-avatar">
+                        <h4 class="agent-name" id="agent-name">Agent Name</h4>
+                        <div class="agent-title" id="agent-specialization">Real Estate Advisor</div>
+                        <div class="agent-contact-list">
+                            <div class="agent-contact-item">📞 <span id="agent-phone">+91 98765 43210</span></div>
+                            <div class="agent-contact-item">✉ <span id="agent-email">agent@realestate.com</span></div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- VISIT BOOKING MODAL -->
+    <div class="modal-overlay" id="booking-modal">
+        <div class="modal-content glass">
+            <span class="modal-close" onclick="closeBookingModal()">&times;</span>
+            <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 20px;">Book Property Visit</h2>
+            <form onsubmit="submitBooking(event)">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Customer Name</label>
+                    <input type="text" id="booking-customer-name" readonly required>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Property Title</label>
+                    <input type="text" id="booking-property-title" readonly required>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Scheduled Date</label>
+                    <input type="date" id="booking-visit-date" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Scheduled Time</label>
+                    <input type="time" id="booking-visit-time" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Assigned Agent</label>
+                    <input type="text" id="booking-agent-name" readonly required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; height: 48px;">Confirm Visit Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SEND INQUIRY MODAL -->
+    <div class="modal-overlay" id="inquiry-modal">
+        <div class="modal-content glass">
+            <span class="modal-close" onclick="closeInquiryModal()">&times;</span>
+            <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 20px;">Send Inquiry</h2>
+            <form onsubmit="submitInquiry(event)">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Customer Name</label>
+                    <input type="text" id="inquiry-customer-name" readonly required>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Property Title</label>
+                    <input type="text" id="inquiry-property-title" readonly required>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Inquiry Message</label>
+                    <textarea id="inquiry-message" rows="4" placeholder="Enter your detailed query regarding pricing, home loans, or amenities..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; height: 48px;">Submit Inquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initPropertyDetails();
+            // Set min date for bookings to tomorrow
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const dateInput = document.getElementById('booking-visit-date');
+            if (dateInput) {
+                dateInput.min = tomorrow.toISOString().split('T')[0];
+            }
+        });
+    </script>
+</body>
+</html>

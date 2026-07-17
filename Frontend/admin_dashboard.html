@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Aetheria Estate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar glass">
+        <!-- Loaded dynamically by JS -->
+    </nav>
+
+    <div class="page-container">
+        <!-- Dashboard Header -->
+        <header class="glass" style="padding: 24px; margin-bottom: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+            <div>
+                <h1 style="font-size: 1.8rem; font-weight: 700; background: linear-gradient(135deg, #fff 50%, var(--text-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Administrative Operations</h1>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 4px;">Review system databases, update reservation schedules, and reply to client inquiries.</p>
+            </div>
+            <div>
+                <!-- Add New buttons dynamically bound by the active tab -->
+                <button onclick="triggerAddNew()" class="btn-primary">+ Add New Record</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Layout -->
+        <div class="dashboard-container">
+            <!-- Sidebar navigation -->
+            <aside class="glass dashboard-sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="javascript:void(0)" id="tab-properties" class="active" onclick="switchAdminTab('properties')">🏢 Properties</a></li>
+                    <li><a href="javascript:void(0)" id="tab-customers" onclick="switchAdminTab('customers')">👥 Customers</a></li>
+                    <li><a href="javascript:void(0)" id="tab-agents" onclick="switchAdminTab('agents')">👔 Agents</a></li>
+                    <li><a href="javascript:void(0)" id="tab-bookings" onclick="switchAdminTab('bookings')">📅 Bookings</a></li>
+                    <li><a href="javascript:void(0)" id="tab-inquiries" onclick="switchAdminTab('inquiries')">✉ Inquiries</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Panels -->
+            <main class="dashboard-main">
+                
+                <!-- Properties Panel -->
+                <section id="properties-panel" class="glass" style="padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+                    <h2 style="font-size: 1.3rem; font-weight: 700;">Property Inventory</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Location</th>
+                                    <th>Price</th>
+                                    <th>Specs</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="properties-tbody">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Customers Panel -->
+                <section id="customers-panel" class="glass" style="padding: 24px; display: none; flex-direction: column; gap: 20px;">
+                    <h2 style="font-size: 1.3rem; font-weight: 700;">Registered Customers</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>City</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-tbody">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Agents Panel -->
+                <section id="agents-panel" class="glass" style="padding: 24px; display: none; flex-direction: column; gap: 20px;">
+                    <h2 style="font-size: 1.3rem; font-weight: 700;">Property Agents</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Agent Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Experience</th>
+                                    <th>Specialization</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="agents-tbody">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Bookings Panel -->
+                <section id="bookings-panel" class="glass" style="padding: 24px; display: none; flex-direction: column; gap: 20px;">
+                    <h2 style="font-size: 1.3rem; font-weight: 700;">Scheduled Visits</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Customer</th>
+                                    <th>Property</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Agent</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookings-tbody">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Inquiries Panel -->
+                <section id="inquiries-panel" class="glass" style="padding: 24px; display: none; flex-direction: column; gap: 20px;">
+                    <h2 style="font-size: 1.3rem; font-weight: 700;">Inquiries Inbox</h2>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Customer</th>
+                                    <th>Property</th>
+                                    <th>Message Preview</th>
+                                    <th>Inquiry Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inquiries-tbody">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL 1: PROPERTIES ADD / EDIT -->
+    <div class="modal-overlay" id="property-modal">
+        <div class="modal-content glass">
+            <span class="modal-close" onclick="closeAdminModal('property-modal')">&times;</span>
+            <h2 id="prop-modal-title" style="margin-bottom: 20px; font-weight: 700;">Add New Property</h2>
+            <form onsubmit="handlePropertySubmit(event)">
+                <input type="hidden" id="prop-id">
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Property Title</label>
+                    <input type="text" id="prop-title" required placeholder="Luxury 3BHK Apartment">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="prop-type" required>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Villa">Villa</option>
+                            <option value="Independent House">Independent House</option>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Plot">Plot</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="prop-location" required placeholder="Bangalore">
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                    <div class="form-group">
+                        <label>Price (INR)</label>
+                        <input type="number" id="prop-price" required placeholder="8500000">
+                    </div>
+                    <div class="form-group">
+                        <label>Area (sqft)</label>
+                        <input type="number" id="prop-area" required placeholder="1650">
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                    <div class="form-group">
+                        <label>Bedrooms</label>
+                        <input type="number" id="prop-beds" required placeholder="3">
+                    </div>
+                    <div class="form-group">
+                        <label>Bathrooms</label>
+                        <input type="number" id="prop-baths" required placeholder="2">
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="prop-status" required>
+                            <option value="Available">Available</option>
+                            <option value="Sold">Sold</option>
+                            <option value="Rented">Rented</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Image Filename</label>
+                        <input type="text" id="prop-image" placeholder="apartment.jpg">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; height: 48px;">Save Property Details</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CUSTOMERS ADD / EDIT -->
+    <div class="modal-overlay" id="customer-modal">
+        <div class="modal-content glass">
+            <span class="modal-close" onclick="closeAdminModal('customer-modal')">&times;</span>
+            <h2 id="cust-modal-title" style="margin-bottom: 20px; font-weight: 700;">Add New Customer</h2>
+            <form onsubmit="handleCustomerSubmit(event)">
+                <input type="hidden" id="cust-id">
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Full Name</label>
+                    <input type="text" id="cust-name" required placeholder="Rahul Sharma">
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Email Address</label>
+                    <input type="email" id="cust-email" required placeholder="rahul@gmail.com">
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Phone Number</label>
+                    <input type="text" id="cust-phone" required placeholder="9876543210">
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>City</label>
+                    <input type="text" id="cust-city" required placeholder="Hyderabad">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Password</label>
+                    <input type="text" id="cust-password" required placeholder="password123">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; height: 48px;">Save Customer Details</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: AGENTS ADD / EDIT -->
+    <div class="modal-overlay" id="agent-modal">
+        <div class="modal-content glass">
+            <span class="modal-close" onclick="closeAdminModal('agent-modal')">&times;</span>
+            <h2 id="agent-modal-title" style="margin-bottom: 20px; font-weight: 700;">Add New Agent</h2>
+            <form onsubmit="handleAgentSubmit(event)">
+                <input type="hidden" id="agent-edit-id">
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Agent Name</label>
+                    <input type="text" id="agent-name-input" required placeholder="Anil Kumar">
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Email Address</label>
+                    <input type="email" id="agent-email-input" required placeholder="anil@realestate.com">
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Phone Number</label>
+                    <input type="text" id="agent-phone-input" required placeholder="9876541230">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label>Experience (Years)</label>
+                        <input type="number" id="agent-exp" required placeholder="8">
+                    </div>
+                    <div class="form-group">
+                        <label>Specialization</label>
+                        <input type="text" id="agent-spec" required placeholder="Residential Properties">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; height: 48px;">Save Agent Details</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: BOOKINGS ADD / EDIT -->
+    <div class="modal-overlay" id="admin-booking-modal">
+        <div class="modal-content glass">
+            <span class="modal-close" onclick="closeAdminModal('admin-booking-modal')">&times;</span>
+            <h2 id="booking-modal-title" style="margin-bottom: 20px; font-weight: 700;">Add New Booking</h2>
+            <form onsubmit="handleAdminBookingSubmit(event)">
+                <input type="hidden" id="booking-edit-id">
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Customer Name</label>
+                    <input type="text" id="booking-customer" required placeholder="Rahul Sharma">
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Property Title</label>
+                    <input type="text" id="booking-property" required placeholder="Luxury 3BHK Apartment">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                    <div class="form-group">
+                        <label>Visit Date</label>
+                        <input type="date" id="booking-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Visit Time</label>
+                        <input type="time" id="booking-time" required>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label>Agent Name</label>
+                    <input type="text" id="booking-agent" required placeholder="Anil Kumar">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Booking Status</label>
+                    <select id="booking-status-input" required>
+                        <option value="Scheduled">Scheduled</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; height: 48px;">Save Booking Status</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 5: INQUIRIES ADD / EDIT -->
+    <div class="modal-overlay" id="admin-inquiry-modal">
+        <div class="modal-content glass">
+            <span class="modal-close" onclick="closeAdminModal('admin-inquiry-modal')">&times;</span>
+            <h2 id="inquiry-modal-title" style="margin-bottom: 20px; font-weight: 700;">Respond to Inquiry</h2>
+            <form onsubmit="handleAdminInquirySubmit(event)">
+                <input type="hidden" id="inquiry-edit-id">
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Customer Name</label>
+                    <input type="text" id="inquiry-cust-name" readonly required>
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Property Title</label>
+                    <input type="text" id="inquiry-prop-title" readonly required>
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Customer Message</label>
+                    <textarea id="inquiry-msg" rows="3" readonly style="opacity:0.8;"></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Inquiry Date</label>
+                    <input type="date" id="inquiry-date-val" readonly required>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Response Status</label>
+                    <select id="inquiry-status-input" required>
+                        <option value="Pending">Pending</option>
+                        <option value="Responded">Responded</option>
+                        <option value="Closed">Closed</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; height: 48px;">Submit Response Status</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initAdminDashboard);
+
+        function triggerAddNew() {
+            if (activeTab === 'properties') {
+                document.getElementById('prop-modal-title').textContent = 'Add New Property';
+                document.getElementById('prop-id').value = '';
+                openAdminModal('property-modal');
+            } else if (activeTab === 'customers') {
+                document.getElementById('cust-modal-title').textContent = 'Add New Customer';
+                document.getElementById('cust-id').value = '';
+                openAdminModal('customer-modal');
+            } else if (activeTab === 'agents') {
+                document.getElementById('agent-modal-title').textContent = 'Add New Agent';
+                document.getElementById('agent-edit-id').value = '';
+                openAdminModal('agent-modal');
+            } else if (activeTab === 'bookings') {
+                document.getElementById('booking-modal-title').textContent = 'Add New Booking';
+                document.getElementById('booking-edit-id').value = '';
+                openAdminModal('admin-booking-modal');
+            } else if (activeTab === 'inquiries') {
+                document.getElementById('inquiry-modal-title').textContent = 'Add New Inquiry';
+                document.getElementById('inquiry-edit-id').value = '';
+                openAdminModal('admin-inquiry-modal');
+            }
+        }
+    </script>
+</body>
+</html>

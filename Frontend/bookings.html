@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Visit | Aetheria Estate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar glass">
+        <!-- Loaded dynamically by JS -->
+    </nav>
+
+    <div class="page-container" style="max-width: 600px; margin: 80px auto;">
+        <div class="glass" style="padding: 32px;">
+            <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 24px; text-align: center;">Schedule a Property Visit</h2>
+            
+            <form id="standalone-booking-form">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="book-customer">Customer Full Name</label>
+                    <input type="text" id="book-customer" readonly required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="book-property">Select Property</label>
+                    <select id="book-property" required>
+                        <option value="">Choose a Property...</option>
+                        <!-- Loaded dynamically by JS -->
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="book-date">Visit Date</label>
+                    <input type="date" id="book-date" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="book-time">Visit Time</label>
+                    <input type="time" id="book-time" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label for="book-agent">Select Representative / Agent</label>
+                    <select id="book-agent" required>
+                        <!-- Loaded dynamically by JS -->
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; height: 48px; font-size: 1rem;">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            updateNavbar();
+            const user = getCurrentUser();
+            if (!user) {
+                showToast('Please login to book a visit', 'warning');
+                setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+                return;
+            }
+
+            document.getElementById('book-customer').value = user.full_name;
+
+            // Set tomorrow as min date
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('book-date').min = tomorrow.toISOString().split('T')[0];
+
+            try {
+                // Load properties
+                const propRes = await fetch(`${API_BASE}/properties/`);
+                const properties = propRes.ok ? await propRes.json() : [];
+                const availableProps = properties.filter(p => p.status === 'Available');
+                const propSelect = document.getElementById('book-property');
+                
+                availableProps.forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p.property_title;
+                    opt.textContent = `${p.property_title} (${p.location}) - ₹${p.price.toLocaleString('en-IN')}`;
+                    propSelect.appendChild(opt);
+                });
+
+                // Load agents
+                const agentRes = await fetch(`${API_BASE}/agents/`);
+                const agents = agentRes.ok ? await agentRes.json() : [];
+                const agentSelect = document.getElementById('book-agent');
+
+                agents.forEach(a => {
+                    const opt = document.createElement('option');
+                    opt.value = a.agent_name;
+                    opt.textContent = `${a.agent_name} - Spec: ${a.specialization}`;
+                    agentSelect.appendChild(opt);
+                });
+
+            } catch (error) {
+                console.error(error);
+                showToast('Error loading properties or agents', 'error');
+            }
+
+            document.getElementById('standalone-booking-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const customer_name = document.getElementById('book-customer').value;
+                const property_title = document.getElementById('book-property').value;
+                const visit_date = document.getElementById('book-date').value;
+                const visit_time = document.getElementById('book-time').value;
+                const agent_name = document.getElementById('book-agent').value;
+
+                try {
+                    const response = await fetch(`${API_BASE}/bookings/add/`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ customer_name, property_title, visit_date, visit_time, agent_name, booking_status: 'Scheduled' })
+                    });
+                    if (!response.ok) throw new Error('API failed');
+                    showToast('Visit scheduled successfully!', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'customer_dashboard.html';
+                    }, 1500);
+                } catch (error) {
+                    showToast('Booking failed. Please try again.', 'error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

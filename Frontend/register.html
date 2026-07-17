@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Aetheria Estate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar glass">
+        <!-- Loaded dynamically by JS -->
+    </nav>
+
+    <div class="page-container" style="margin-top: 70px; display: flex; align-items: center; justify-content: center;">
+        <div class="auth-container glass" style="max-width: 500px; margin: 40px auto; padding: 32px;">
+            <div class="auth-header">
+                <h2>Create Account</h2>
+                <p>Register to schedule visits and submit property inquiries.</p>
+            </div>
+            
+            <form id="register-form">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" required placeholder="e.g. Rahul Sharma">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" required placeholder="rahul@gmail.com">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="reg-phone">Phone Number</label>
+                    <input type="text" id="reg-phone" required placeholder="e.g. 9876543210">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="reg-city">City</label>
+                    <input type="text" id="reg-city" required placeholder="e.g. Hyderabad">
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" required placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="btn-primary" style="width: 100%; height: 48px; font-size: 1rem;">Register Account</button>
+            </form>
+
+            <div class="auth-footer">
+                Already registered? <a href="login.html">Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateNavbar();
+            document.getElementById('register-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const full_name = document.getElementById('reg-name').value;
+                const email = document.getElementById('reg-email').value;
+                const phone = document.getElementById('reg-phone').value;
+                const city = document.getElementById('reg-city').value;
+                const password = document.getElementById('reg-password').value;
+
+                try {
+                    const response = await fetch(`${API_BASE}/customers/add/`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ full_name, email, phone, city, password })
+                    });
+                    
+                    if (!response.ok) {
+                        const err = await response.json();
+                        throw new Error(err.error || 'Registration failed');
+                    }
+
+                    showToast('Account registered successfully! Redirecting...', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                } catch (error) {
+                    showToast(error.message, 'error');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

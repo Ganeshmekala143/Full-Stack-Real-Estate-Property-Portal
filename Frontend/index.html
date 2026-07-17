@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheria Estate | Luxury Real Estate Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sticky Glassmorphic Navbar -->
+    <nav class="navbar glass">
+        <!-- Loaded dynamically by JS -->
+    </nav>
+
+    <!-- Page Body -->
+    <div class="page-container" style="margin-top: 70px;">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">Discover Your Premium Sanctuary</h1>
+            <p class="hero-subtitle">Explore a collection of ultra-luxurious apartments, villas, and premium commercial listings across India's prime coordinates.</p>
+
+            <!-- Search Form -->
+            <div class="search-container glass">
+                <div class="search-grid">
+                    <div class="form-group">
+                        <label for="search-type">Property Type</label>
+                        <select id="search-type">
+                            <option value="">All Types</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Villa">Villa</option>
+                            <option value="Independent House">Independent House</option>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Plot">Plot</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="search-location">City / Location</label>
+                        <input type="text" id="search-location" placeholder="e.g. Bangalore, Hyderabad">
+                    </div>
+                    <div class="form-group">
+                        <label for="search-price">Max Budget (INR)</label>
+                        <select id="search-price">
+                            <option value="">No Max</option>
+                            <option value="5000000">Under ₹50 Lakh</option>
+                            <option value="10000000">Under ₹1 Crore</option>
+                            <option value="20000000">Under ₹2 Crore</option>
+                            <option value="30000000">Under ₹3 Crore</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-actions" style="margin-top: 10px;">
+                    <div style="flex: 1;"></div>
+                    <button id="home-search-btn" class="btn-primary">Search Properties</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Properties -->
+        <section style="padding: 40px 0;">
+            <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 24px; text-align: center; background: linear-gradient(135deg, #fff 50%, var(--text-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Featured Properties
+            </h2>
+            <div class="properties-grid" id="featured-properties-container">
+                <!-- Loaded dynamically by JS -->
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="properties.html" class="btn-secondary">View All Properties</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Script integrations -->
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initHome);
+    </script>
+</body>
+</html>

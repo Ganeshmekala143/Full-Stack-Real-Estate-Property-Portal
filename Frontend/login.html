@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Aetheria Estate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar glass">
+        <!-- Loaded dynamically by JS -->
+    </nav>
+
+    <div class="page-container" style="margin-top: 70px; display: flex; align-items: center; justify-content: center;">
+        <div class="auth-container glass">
+            <div class="auth-header">
+                <h2>Account Login</h2>
+                <p>Welcome back! Access your properties and bookings.</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required placeholder="name@domain.com">
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="btn-primary" style="width: 100%; height: 48px; font-size: 1rem;">Login</button>
+            </form>
+
+            <!-- Admin credentials quick-filler -->
+            <div style="margin-top: 20px; text-align: center; padding-top: 15px; border-top: 1px dashed var(--glass-border);">
+                <span style="font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 10px;">Quick-login for testing:</span>
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button onclick="fillLogin('rahul@gmail.com', 'rahul123')" class="btn-secondary" style="font-size: 0.8rem; padding: 6px 12px;">Customer</button>
+                    <button onclick="fillLogin('admin@realestate.com', 'admin123')" class="btn-secondary" style="font-size: 0.8rem; padding: 6px 12px; border-color: var(--accent);">Admin</button>
+                </div>
+            </div>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="register.html">Register Now</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateNavbar();
+            document.getElementById('login-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+
+                try {
+                    const response = await fetch(`${API_BASE}/customers/login/`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+                    
+                    if (!response.ok) {
+                        const err = await response.json();
+                        throw new Error(err.error || 'Authentication failed');
+                    }
+
+                    const user = await response.json();
+                    setCurrentUser(user);
+                    showToast('Logged in successfully', 'success');
+                    
+                    setTimeout(() => {
+                        if (user.role === 'admin') {
+                            window.location.href = 'admin_dashboard.html';
+                        } else {
+                            window.location.href = 'customer_dashboard.html';
+                        }
+                    }, 1200);
+                } catch (error) {
+                    showToast(error.message, 'error');
+                }
+            });
+        });
+
+        function fillLogin(email, password) {
+            document.getElementById('login-email').value = email;
+            document.getElementById('login-password').value = password;
+        }
+    </script>
+</body>
+</html>

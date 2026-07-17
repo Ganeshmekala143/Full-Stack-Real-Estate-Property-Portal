@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties | Aetheria Estate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar glass">
+        <!-- Loaded dynamically by JS -->
+    </nav>
+
+    <div class="page-container">
+        <!-- Search & Filter Controls -->
+        <section class="glass" style="padding: 24px; margin-bottom: 32px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 16px;">
+                <h2 style="font-size: 1.6rem; font-weight: 700;">Find Available Properties</h2>
+                <span id="toggle-filters" class="toggle-advanced">Advanced Filters ▾</span>
+            </div>
+
+            <div class="search-grid">
+                <div class="form-group" style="grid-column: span 2;">
+                    <label for="search-query">Search Keyword</label>
+                    <input type="text" id="search-query" placeholder="Search by title, location...">
+                </div>
+                <div class="form-group">
+                    <label for="filter-type">Property Type</label>
+                    <select id="filter-type">
+                        <option value="">All Types</option>
+                        <option value="Apartment">Apartment</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Independent House">Independent House</option>
+                        <option value="Commercial">Commercial</option>
+                        <option value="Plot">Plot</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filter-location">Location / City</label>
+                    <input type="text" id="filter-location" placeholder="e.g. Bangalore">
+                </div>
+            </div>
+
+            <!-- Advanced Hidden Filters -->
+            <div class="advanced-filters" id="advanced-filters">
+                <div class="form-group">
+                    <label for="filter-price">Max Price (INR)</label>
+                    <input type="number" id="filter-price" placeholder="e.g. 15000000">
+                </div>
+                <div class="form-group">
+                    <label for="filter-beds">Bedrooms</label>
+                    <select id="filter-beds">
+                        <option value="">Any Bedrooms</option>
+                        <option value="1">1 BHK</option>
+                        <option value="2">2 BHK</option>
+                        <option value="3">3 BHK</option>
+                        <option value="4">4+ BHK</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filter-status">Availability Status</label>
+                    <select id="filter-status">
+                        <option value="">All Statuses</option>
+                        <option value="Available">Available</option>
+                        <option value="Sold">Sold</option>
+                        <option value="Rented">Rented</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Properties Grid -->
+        <main class="properties-grid" id="properties-container">
+            <!-- Loaded dynamically by JS -->
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initProperties);
+    </script>
+</body>
+</html>

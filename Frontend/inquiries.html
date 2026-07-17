@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquiries | Aetheria Estate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar glass">
+        <!-- Loaded dynamically by JS -->
+    </nav>
+
+    <div class="page-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
+        <!-- Left: Form -->
+        <section class="glass" style="padding: 32px; height: fit-content;">
+            <h2 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 24px;">Send New Inquiry</h2>
+            <form id="standalone-inquiry-form">
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="inq-customer">Customer Name</label>
+                    <input type="text" id="inq-customer" readonly required>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label for="inq-property">Select Property</label>
+                    <select id="inq-property" required>
+                        <option value="">Choose a Property...</option>
+                        <!-- Loaded dynamically by JS -->
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label for="inq-message">Message / Questions</label>
+                    <textarea id="inq-message" rows="5" placeholder="Ask about home loan help, final prices, documentation, etc..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; height: 48px;">Submit Inquiry</button>
+            </form>
+        </section>
+
+        <!-- Right: Inquiry History -->
+        <section class="glass" style="padding: 32px;">
+            <h2 style="font-size: 1.6rem; font-weight: 700; margin-bottom: 24px;">Inquiry History</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Property</th>
+                            <th>Message</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inq-history-tbody">
+                        <tr><td colspan="3" style="text-align: center; color: var(--text-secondary);">Loading inquiries...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            updateNavbar();
+            const user = getCurrentUser();
+            if (!user) {
+                showToast('Please login to send inquiries', 'warning');
+                setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+                return;
+            }
+
+            document.getElementById('inq-customer').value = user.full_name;
+
+            // Fetch Properties for selector
+            try {
+                const propRes = await fetch(`${API_BASE}/properties/`);
+                const properties = propRes.ok ? await propRes.json() : [];
+                const propSelect = document.getElementById('inq-property');
+
+                properties.forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p.property_title;
+                    opt.textContent = p.property_title;
+                    propSelect.appendChild(opt);
+                });
+            } catch(e) {
+                console.error(e);
+            }
+
+            // Load history
+            async function loadInquiries() {
+                try {
+                    const response = await fetch(`${API_BASE}/inquiries/`);
+                    const inquiries = response.ok ? await response.json() : [];
+                    const myInquiries = inquiries.filter(i => i.customer_name === user.full_name);
+                    const tbody = document.getElementById('inq-history-tbody');
+                    
+                    if (myInquiries.length === 0) {
+                        tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: var(--text-secondary);">No inquiries found.</td></tr>`;
+                    } else {
+                        tbody.innerHTML = myInquiries.map(i => `
+                            <tr>
+                                <td>${i.property_title}</td>
+                                <td>${i.message}</td>
+                                <td><span class="property-status-badge status-${i.response_status.toLowerCase() === 'pending' ? 'rented' : (i.response_status.toLowerCase() === 'responded' ? 'available' : 'sold')}" style="position:static;">${i.response_status}</span></td>
+                            </tr>
+                        `).join('');
+                    }
+                } catch(e) {
+                    console.error(e);
+                }
+            }
+
+            // Form Submit Handler
+            document.getElementById('standalone-inquiry-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const customer_name = document.getElementById('inq-customer').value;
+                const property_title = document.getElementById('inq-property').value;
+                const message = document.getElementById('inq-message').value;
+                const inquiry_date = new Date().toISOString().split('T')[0];
+
+                try {
+                    const response = await fetch(`${API_BASE}/inquiries/add/`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ customer_name, property_title, message, inquiry_date, response_status: 'Pending' })
+                    });
+                    if (!response.ok) throw new Error('API failed');
+                    showToast('Inquiry sent successfully', 'success');
+                    document.getElementById('inq-message').value = '';
+                    loadInquiries();
+                } catch (error) {
+                    showToast('Failed to send inquiry', 'error');
+                }
+            });
+
+            loadInquiries();
+        });
+    </script>
+</body>
+</html>
